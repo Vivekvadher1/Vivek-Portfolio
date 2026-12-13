@@ -1,0 +1,169 @@
+/* =========================================
+   VIVEK PORTFOLIO — DESIGN TOKENS
+   ========================================= */
+
+/* ---------- Core Brand Palette ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --color-ink-black: #0A0910;
+  --color-soft-lilac: #C986FF;
+  --color-lava-orange: #FF581F;
+
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --color-neutral-950: #0A0910;
+  --color-neutral-900: #121019;
+  --color-neutral-800: #1C1924;
+  --color-neutral-700: #302B39;
+  --color-neutral-600: #514A5B;
+  --color-neutral-500: #82798C;
+  --color-neutral-400: #AAA1B5;
+  --color-neutral-300: #C9C1D0;
+  --color-neutral-200: #DED8E5;
+  --color-neutral-100: #F1EDF4;
+  --color-neutral-50: #FAF8FC;
+
+  /* ---------- Typography ---------- */
+
+ /* ---------- Typography ---------- */
+
+  --font-display: var(--font-space-grotesk), Arial, sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.5rem;
+  --text-7xl: 6rem;
+
+  /* ---------- Layout ---------- */
+
+  --container-width: 1440px;
+  --container-padding: clamp(1.25rem, 5vw, 5rem);
+
+  --section-spacing: clamp(6rem, 12vw, 12rem);
+
+  --header-height: 88px;
+
+  --grid-columns: 12;
+  --grid-gap: 1.5rem;
+
+  /* ---------- Spacing ---------- */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ---------- Borders ---------- */
+
+  --border-width: 1px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  --border-radius-full: 9999px;
+
+  /* ---------- Motion ---------- */
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expressive: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 250ms;
+  --duration-normal: 500ms;
+  --duration-slow: 800ms;
+  --duration-cinematic: 1200ms;
+
+  /* ---------- Shadows ---------- */
+
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.2);
+  --shadow-heavy: 0 24px 80px rgba(0, 0, 0, 0.35);
+
+  --shadow-lilac: 0 0 40px rgba(201, 134, 255, 0.12);
+  --shadow-orange: 0 0 40px rgba(255, 88, 31, 0.12);
+}
+
+/* =========================================
+   DARK THEME — DEFAULT
+   ========================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #0A0910;
+  --color-background-secondary: #121019;
+  --color-background-tertiary: #1C1924;
+
+  --color-surface: #15131D;
+  --color-surface-elevated: #201C29;
+
+  --color-text-primary: #F8F5FA;
+  --color-text-secondary: #AAA1B5;
+  --color-text-muted: #82798C;
+
+  --color-accent: #C986FF;
+  --color-accent-secondary: #FF581F;
+
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+
+  --color-overlay: rgba(10, 9, 16, 0.85);
+
+  --shadow-card: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   LIGHT THEME
+   ========================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #F8F5FA;
+  --color-background-secondary: #F0EAF5;
+  --color-background-tertiary: #E7DDEC;
+
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+
+  --color-text-primary: #17121D;
+  --color-text-secondary: #554A60;
+  --color-text-muted: #81758B;
+
+  --color-accent: #8B36C4;
+  --color-accent-secondary: #E74717;
+
+  --color-border: rgba(23, 18, 29, 0.12);
+  --color-border-strong: rgba(23, 18, 29, 0.22);
+
+  --color-overlay: rgba(248, 245, 250, 0.88);
+
+  --shadow-card: 0 16px 48px rgba(38, 20, 48, 0.08);
+}

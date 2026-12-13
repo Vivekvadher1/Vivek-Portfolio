@@ -1,0 +1,27 @@
+/* =========================================
+   VIVEK PORTFOLIO — GLOBAL STYLES
+   ========================================= */
+
+/* ---------- Tailwind CSS ---------- */
+
+@import "tailwindcss";
+
+/* ---------- Design Foundation ---------- */
+@import "./styles/token.css";
+@import "./styles/reset.css";
+@import "./styles/typography.css";
+@import "./styles/layout.css";
+@import "./styles/effects.css";
+
+/* ---------- Portfolio Sections ---------- */
+
+@import "./styles/hero.css";
+@import "./styles/adout.css";
+@import "./styles/skills.css";
+@import "./styles/experience.css";
+@import "./styles/projects.css";
+@import "./styles/contact.css";
+@import "./styles/footer.css";
+@import "./styles/navbar.css";
+@import "./styles/back-to-top.css";
+@import "./styles/project-detail.css";

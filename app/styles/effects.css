@@ -1,0 +1,211 @@
+
+/* =========================================
+   VIVEK PORTFOLIO — VISUAL EFFECTS
+   ========================================= */
+
+/* ---------- Ambient Backgrounds ---------- */
+
+.bg-primary {
+  background-color: var(--color-background);
+}
+
+.bg-secondary {
+  background-color: var(--color-background-secondary);
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-secondary)
+  );
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    var(--color-background),
+    var(--color-background-secondary)
+  );
+}
+
+/* ---------- Ambient Glows ---------- */
+
+.glow-lilac {
+  box-shadow: var(--shadow-lilac);
+}
+
+.glow-orange {
+  box-shadow: var(--shadow-orange);
+}
+
+.glow-text-lilac {
+  text-shadow: 0 0 30px rgba(201, 134, 255, 0.35);
+}
+
+.glow-text-orange {
+  text-shadow: 0 0 30px rgba(255, 88, 31, 0.35);
+}
+
+/* ---------- Glass Effect ---------- */
+
+.glass {
+  background: color-mix(
+    in srgb,
+    var(--color-surface) 75%,
+    transparent
+  );
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-strong {
+  background: color-mix(
+    in srgb,
+    var(--color-surface) 90%,
+    transparent
+  );
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+/* ---------- Grain / Noise Overlay ---------- */
+
+.noise-overlay {
+  position: relative;
+  isolation: isolate;
+}
+
+.noise-overlay::after {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* ---------- Borders & Dividers ---------- */
+
+.border {
+  border: 1px solid var(--color-border);
+}
+
+.border-strong {
+  border: 1px solid var(--color-border-strong);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider-gradient {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    var(--color-accent-secondary),
+    transparent
+  );
+}
+
+/* ---------- Image Treatments ---------- */
+
+.image-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-grayscale {
+  filter: grayscale(100%);
+  transition: filter var(--duration-normal) var(--ease-smooth);
+}
+
+.image-grayscale:hover {
+  filter: grayscale(0%);
+}
+
+/* ---------- Hover Interactions ---------- */
+
+.hover-lift {
+  transition:
+    transform var(--duration-normal) var(--ease-smooth),
+    box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-medium);
+}
+
+.hover-lilac:hover {
+  color: var(--color-accent);
+}
+
+.hover-orange:hover {
+  color: var(--color-accent-secondary);
+}
+
+/* ---------- Visual Clipping ---------- */
+
+.clip-circle {
+  clip-path: circle(50%);
+}
+
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+/* ---------- Blend Modes ---------- */
+
+.blend-difference {
+  mix-blend-mode: difference;
+}
+
+.blend-screen {
+  mix-blend-mode: screen;
+}
+
+/* ---------- Shadows ---------- */
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+.shadow-heavy {
+  box-shadow: var(--shadow-heavy);
+}
+
+/* ---------- Theme Transitions ---------- */
+
+body,
+.theme-transition {
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard);
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift,
+  .image-grayscale {
+    transition: none;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+}
