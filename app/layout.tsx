@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vivek Vadher",
+  title: "Vivek Vadher | Full Stack Developer",
   description: "Portfolio of Vivek Vadher — Full Stack Developer.",
 };
 
