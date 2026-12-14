@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 import HeroArtwork from "./hero-artwork";
+import HeroWaves from "./hero-waves";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -27,6 +28,19 @@ export default function Hero() {
       });
 
       timeline.fromTo(
+        ".hero-waves",
+        {
+          autoAlpha: 0,
+        },
+        {
+          autoAlpha: 1,
+          duration: 1.2,
+          ease: "power2.out",
+        },
+        0
+      );
+
+      timeline.fromTo(
         ".hero__eyebrow",
         {
           y: 20,
@@ -36,7 +50,8 @@ export default function Hero() {
           y: 0,
           autoAlpha: 1,
           duration: 0.8,
-        }
+        },
+        0.1
       );
 
       timeline.fromTo(
@@ -116,11 +131,11 @@ export default function Hero() {
         "-=1.7"
       );
 
-      // Continuous geometric motion
+      // Continuous geometric motion pinned to the SVG center (300, 300)
 
       gsap.to(".hero-orbit--outer", {
         rotation: 360,
-        transformOrigin: "50% 50%",
+        svgOrigin: "300 300",
         duration: 70,
         repeat: -1,
         ease: "none",
@@ -128,7 +143,7 @@ export default function Hero() {
 
       gsap.to(".hero-orbit--inner", {
         rotation: -360,
-        transformOrigin: "50% 50%",
+        svgOrigin: "300 300",
         duration: 45,
         repeat: -1,
         ease: "none",
@@ -136,13 +151,12 @@ export default function Hero() {
 
       gsap.to(".hero-core", {
         scale: 1.045,
-        transformOrigin: "50% 50%",
+        svgOrigin: "300 300",
         duration: 3,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
       });
-
     }, element);
 
     return () => context.revert();
@@ -155,12 +169,12 @@ export default function Hero() {
       id="home"
       aria-labelledby="hero-title"
     >
-      <div className="hero__container container">
+      <HeroWaves />
 
+      <div className="hero__container container">
         {/* Left Content */}
 
         <div className="hero__content">
-
           <div className="hero__eyebrow">
             <span className="hero__status-dot" />
             <span>OPEN FOR OPPORTUNITIES</span>
@@ -170,30 +184,24 @@ export default function Hero() {
 
           <h1 className="hero__title" id="hero-title">
             <span className="hero__title-mask">
-              <span className="hero__title-line">
-                Building
-              </span>
+              <span className="hero__title-line">Building</span>
+            </span>
+
+            <span className="hero__title-mask">
+              <span className="hero__title-line">digital</span>
             </span>
 
             <span className="hero__title-mask">
               <span className="hero__title-line">
-                digital
-              </span>
-            </span>
-
-            <span className="hero__title-mask">
-              <span className="hero__title-line">
-                <span className="hero__title-accent">
-                  experiences.
-                </span>
+                <span className="hero__title-accent">experiences.</span>
               </span>
             </span>
           </h1>
 
           <p className="hero__description">
-            I&apos;m Vivek, a Full Stack Developer crafting scalable
-            web applications with clean architecture and
-            thoughtful user experiences.
+            I&apos;m Vivek, a Full Stack Developer crafting scalable web
+            applications with clean architecture and thoughtful user
+            experiences.
           </p>
 
           <div className="hero__actions">
@@ -236,7 +244,6 @@ export default function Hero() {
               </span>
             </div>
           </div>
-
         </div>
 
         {/* Right Artwork */}
@@ -244,7 +251,6 @@ export default function Hero() {
         <div className="hero__visual">
           <HeroArtwork />
         </div>
-
       </div>
 
       {/* Bottom Section Marker */}

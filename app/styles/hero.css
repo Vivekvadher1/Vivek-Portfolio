@@ -64,7 +64,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #C986FF;
+  background: #c986ff;
   box-shadow: 0 0 12px rgba(201, 134, 255, 0.8);
 }
 
@@ -141,7 +141,7 @@
 
 .hero__button--primary {
   background: var(--color-accent);
-  color: #0A0910;
+  color: #0a0910;
 }
 
 .hero__button--primary:hover {
@@ -234,13 +234,54 @@
 }
 
 .hero-orbit {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+}
+
+.hero-orbit--outer {
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 10;
+  opacity: 0.42;
+}
+
+.hero-orbit--inner {
+  stroke: var(--color-accent-secondary);
+  stroke-width: 1.4;
+  opacity: 0.72;
+}
+
+:root[data-theme="light"] .hero-orbit--outer,
+[data-theme="light"] .hero-orbit--outer {
+  opacity: 0.55;
+}
+
+:root[data-theme="light"] .hero-orbit--inner,
+[data-theme="light"] .hero-orbit--inner {
+  opacity: 0.85;
 }
 
 .hero-core {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+}
+
+/* ---------- Revolving Inner Ring ---------- */
+
+.hero-inner-ring {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  animation: hero-ring-spin 28s linear infinite;
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- Artwork Labels ---------- */
@@ -314,6 +355,48 @@
 
 .hero__bottom-index {
   margin-left: auto;
+}
+
+/* ---------- Background Harmonic Waves ---------- */
+
+.hero-waves {
+  position: absolute;
+  top: -7%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  min-height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.78;
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 82% at 54% 44%,
+    #000 38%,
+    rgba(0, 0, 0, 0.5) 76%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 82% at 54% 44%,
+    #000 38%,
+    rgba(0, 0, 0, 0.5) 76%,
+    transparent 100%
+  );
+}
+
+:root[data-theme="light"] .hero-waves,
+[data-theme="light"] .hero-waves {
+  opacity: 0.52;
+}
+
+.hero-waves__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-waves__group {
+  transform-box: view-box;
+  transform-origin: center;
 }
 
 /* ---------- Scroll Animation ---------- */
@@ -452,6 +535,8 @@
 /* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+
+  .hero-inner-ring,
   .hero__scroll-line span {
     animation: none;
   }

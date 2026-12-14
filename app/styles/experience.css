@@ -1,15 +1,14 @@
-
 /* =========================================
    STRATA — EXPERIENCE SECTION
 ========================================= */
 
 .experience-section {
-  --experience-bg: #111014;
-  --experience-surface: #19171e;
-  --experience-lilac: #d9c9ef;
-  --experience-muted: #a49aaa;
-  --experience-orange: #ff704f;
-  --experience-border: rgba(217, 201, 239, 0.15);
+  --experience-bg: var(--color-background);
+  --experience-surface: var(--color-surface);
+  --experience-lilac: var(--color-text-primary);
+  --experience-muted: var(--color-text-secondary);
+  --experience-orange: var(--color-accent-secondary);
+  --experience-border: var(--color-border);
 
   position: relative;
   padding: 130px 6vw 80px;
@@ -19,7 +18,7 @@
 }
 
 .experience-container {
-  width: min(100%, 1440px);
+  width: min(100%, var(--container-width, 1440px));
   margin: 0 auto;
 }
 
@@ -54,7 +53,7 @@
   color: var(--experience-orange);
 }
 
-.experience-heading > p {
+.experience-heading>p {
   max-width: 450px;
   margin: 0 0 10px auto;
   color: var(--experience-muted);
@@ -79,12 +78,10 @@
   bottom: 0;
   left: 18px;
   width: 1px;
-  background: linear-gradient(
-    to bottom,
-    var(--experience-orange),
-    rgba(217, 201, 239, 0.12) 85%,
-    transparent
-  );
+  background: linear-gradient(to bottom,
+      var(--experience-orange),
+      var(--experience-border) 85%,
+      transparent);
 }
 
 /* Timeline Marker */
@@ -103,7 +100,7 @@
   color: var(--experience-orange);
   font-size: 0.65rem;
   font-weight: 600;
-  box-shadow: 0 0 25px rgba(255, 112, 79, 0.12);
+  box-shadow: var(--shadow-orange);
 }
 
 /* Experience Card */
@@ -116,12 +113,11 @@
 .experience-card-content {
   padding: 42px 45px;
   border: 1px solid var(--experience-border);
+  box-shadow: var(--shadow-card);
   background:
-    linear-gradient(
-      135deg,
-      rgba(217, 201, 239, 0.035),
-      transparent 60%
-    ),
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--experience-lilac) 4%, transparent),
+      transparent 60%),
     var(--experience-surface);
   transition:
     border-color 0.35s ease,
@@ -130,7 +126,7 @@
 }
 
 .experience-card:hover .experience-card-content {
-  border-color: rgba(255, 112, 79, 0.45);
+  border-color: var(--experience-orange);
   transform: translateX(6px);
 }
 
@@ -246,7 +242,7 @@
 .experience-technologies span:hover {
   border-color: var(--experience-orange);
   background: var(--experience-orange);
-  color: var(--experience-bg);
+  color: var(--color-background);
 }
 
 /* Footer */
@@ -279,7 +275,7 @@
     margin-bottom: 70px;
   }
 
-  .experience-heading > p {
+  .experience-heading>p {
     margin-left: 0;
   }
 
@@ -343,6 +339,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .experience-section *,
   .experience-section *::before,
   .experience-section *::after {

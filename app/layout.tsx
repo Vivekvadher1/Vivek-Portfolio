@@ -5,6 +5,7 @@ import Footer from "./components/layout/footer";
 import { ThemeProvider } from "./components/layout/theme-provider";
 import { BackToTop } from "./components/layout/back-to-top";
 import { Navbar } from "./components/layout/navbar";
+import { SiteMotion } from "./components/motion/site-motion";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
       data-theme="dark"
       suppressHydrationWarning
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
+          <SiteMotion />
           <Navbar />
           {children}
           <BackToTop />

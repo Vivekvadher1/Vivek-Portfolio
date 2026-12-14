@@ -1,4 +1,3 @@
-
 export default function HeroArtwork() {
   return (
     <div className="hero-artwork" aria-hidden="true">
@@ -63,7 +62,7 @@ export default function HeroArtwork() {
             <stop offset="100%" stopColor="#120F19" />
           </linearGradient>
 
-          <linearGradient id="hero-mark" x1="270" y1="265" x2="335" y2="340">
+          <linearGradient id="hero-mark" x1="276" y1="280" x2="324" y2="330">
             <stop offset="0%" stopColor="#F0D5FF" />
             <stop offset="45%" stopColor="#C986FF" />
             <stop offset="100%" stopColor="#FF754F" />
@@ -117,9 +116,6 @@ export default function HeroArtwork() {
           cx="300"
           cy="300"
           r="145"
-          stroke="url(#hero-gradient)"
-          strokeOpacity="0.5"
-          strokeWidth="1.2"
           strokeDasharray="70 18 12 18"
         />
 
@@ -232,35 +228,41 @@ export default function HeroArtwork() {
             strokeOpacity="0.2"
           />
 
-          {/* Inner recessed chamber */}
+          {/* Revolving inner ring / chamber around central mark */}
 
-          <path
-            d="M300 230 L365 267 V343 L300 380 L235 343 V267 Z"
-            fill="url(#hero-inner)"
-            stroke="url(#hero-gradient)"
-            strokeWidth="1.4"
-            strokeOpacity="0.75"
-          />
+          <g className="hero-inner-ring">
+            <path
+              d="M300 230 L365 267 V343 L300 380 L235 343 V267 Z"
+              fill="url(#hero-inner)"
+              stroke="url(#hero-gradient)"
+              strokeWidth="1.4"
+              strokeOpacity="0.75"
+            />
 
-          {/* Recessed top plane */}
+            <path
+              d="M300 230 L365 267 L300 305 L235 267 Z"
+              fill="#4B315C"
+              fillOpacity="0.65"
+            />
 
-          <path
-            d="M300 230 L365 267 L300 305 L235 267 Z"
-            fill="#4B315C"
-            fillOpacity="0.65"
-          />
+            <path
+              d="M235 267 L300 305 V380 L235 343 Z"
+              fill="#281B35"
+            />
 
-          {/* Inner chamber sides */}
+            <path
+              d="M365 267 L300 305 V380 L365 343 Z"
+              fill="#2B1B28"
+            />
 
-          <path
-            d="M235 267 L300 305 V380 L235 343 Z"
-            fill="#281B35"
-          />
-
-          <path
-            d="M365 267 L300 305 V380 L365 343 Z"
-            fill="#2B1B28"
-          />
+            <path
+              d="M300 258 L343 283 L343 327 L300 352 L257 327 V283 Z"
+              fill="#17111F"
+              stroke="#C986FF"
+              strokeOpacity="0.35"
+              strokeWidth="1"
+            />
+          </g>
 
           {/* Central illuminated core */}
 
@@ -272,26 +274,11 @@ export default function HeroArtwork() {
             filter="url(#hero-glow)"
           />
 
-          <path
-            d="M300 258 L343 283 L343 327 L300 352 L257 327 V283 Z"
-            fill="#17111F"
-            stroke="#C986FF"
-            strokeOpacity="0.35"
-            strokeWidth="1"
-          />
-
-          {/* Signature A-shaped mark */}
+          {/* Compact signature V-shaped mark */}
 
           <path
-            d="M300 268 L337 333 H319 L300 298 L281 333 H263 Z"
+            d="M276 283 H288.5 L300 313.5 L311.5 283 H324 L303.8 327 H296.2 Z"
             fill="url(#hero-mark)"
-          />
-
-          <path
-            d="M300 268 L300 298"
-            stroke="#FFFFFF"
-            strokeOpacity="0.55"
-            strokeWidth="1"
           />
 
           {/* Subtle core highlights */}

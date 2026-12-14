@@ -28,12 +28,12 @@
 
   /* ---------- Typography ---------- */
 
- /* ---------- Typography ---------- */
+  /* ---------- Typography ---------- */
 
   --font-display: var(--font-space-grotesk), Arial, sans-serif;
   --font-body: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
-  
+
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
