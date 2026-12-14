@@ -1,4 +1,5 @@
 import { projects } from "@/app/data/project";
+import { TechMarquee } from "../motion/tech-marquee";
 
 export default function Projects() {
   return (
@@ -28,9 +29,8 @@ export default function Projects() {
         <div className="projects-grid">
           {projects.map((project, index) => (
             <article
-              className={`project-card ${
-                index === 0 ? "project-card-featured" : ""
-              }`}
+              className={`project-card ${index === 0 ? "project-card-featured" : ""
+                }`}
               key={project.slug}
               data-project-card
             >
@@ -93,6 +93,8 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        <TechMarquee items={[...new Set(projects.flatMap((p) => p.techStack))]} />
       </div>
     </section>
   );

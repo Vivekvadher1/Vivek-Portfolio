@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/app/data/project";
+import { TechMarquee } from "../motion/tech-marquee";
 
 function ArrowIcon() {
   return (
@@ -106,6 +107,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             <BulletList items={project.learnings} />
           </DetailBlock>
         </div>
+
+        <TechMarquee items={project.techStack} />
 
         <footer className="project-detail-footer">
           <div>

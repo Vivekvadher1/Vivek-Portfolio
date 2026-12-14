@@ -1,5 +1,7 @@
+
 "use client";
 
+import Link from "next/link";
 import { useState, type PointerEvent } from "react";
 import CurrentYear from "./current-year";
 
@@ -27,12 +29,17 @@ const footerLinks = [
 ];
 
 export default function Footer() {
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
+  const [spotlight, setSpotlight] = useState({
+    x: 50,
+    y: 50,
+    active: false,
+  });
 
   const handleWordmarkMove = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
+
     setSpotlight({ x, y, active: true });
   };
 
@@ -60,9 +67,9 @@ export default function Footer() {
           </h2>
 
           <div className="footer-actions">
-            <a href="/#contact" className="footer-btn footer-btn--primary">
+            <Link href="/#contact" className="footer-btn footer-btn--primary">
               Contact me <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
 
             <a
               href="/Resume/Vivek_Vadher_Resume.pdf"
@@ -97,12 +104,12 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <a href="/" className="footer-logo" aria-label="Vivek Vadher home">
+          <Link href="/" className="footer-logo" aria-label="Vivek Vadher home">
             <span className="footer-logo-mark">V</span>
             <span className="footer-logo-name">
               Vivek<sup>VV</sup>
             </span>
-          </a>
+          </Link>
 
           <nav className="footer-links" aria-label="Footer links">
             {footerLinks.map((link) => (
@@ -110,7 +117,8 @@ export default function Footer() {
                 key={link.label}
                 href={link.href}
                 className="footer-link"
-                {...(link.external
+                {...(link.external &&
+                !link.href.startsWith("/Resume/")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >

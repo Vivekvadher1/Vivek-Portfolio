@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -45,12 +44,15 @@ export default function Hero() {
         {
           yPercent: 110,
           autoAlpha: 0,
+          filter: "blur(12px)",
         },
         {
           yPercent: 0,
           autoAlpha: 1,
+          filter: "blur(0px)",
           duration: 1.2,
-          stagger: 0.16,
+          stagger: 0.18,
+          clearProps: "filter",
         },
         "-=0.45"
       );
@@ -189,7 +191,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero__description">
-            I'm Vivek, a Full Stack Developer crafting scalable
+            I&apos;m Vivek, a Full Stack Developer crafting scalable
             web applications with clean architecture and
             thoughtful user experiences.
           </p>
@@ -207,7 +209,7 @@ export default function Hero() {
               href="mailto:vivekvadher.vv@gmail.com"
               className="hero__button hero__button--secondary"
             >
-              Let's connect
+              Let&apos;s connect
               <span className="hero__button-arrow">↗</span>
             </a>
           </div>
@@ -223,6 +225,15 @@ export default function Hero() {
             <div className="hero__meta-item">
               <span className="hero__meta-label">APPROACH</span>
               <span>Design / Build / Refine</span>
+            </div>
+
+            <div className="hero__meta-divider" />
+
+            <div className="hero__meta-item">
+              <span className="hero__meta-label">SHIPPED</span>
+              <span>
+                <span data-count="3">3</span> projects &amp; counting
+              </span>
             </div>
           </div>
 

@@ -107,7 +107,7 @@ export default function Experience() {
 
           <p>
             Every experience has been an opportunity to learn, experiment, and
-            grow as an engineer. Here's a look at the journey behind the work.
+            grow as an engineer. Here is a look at the journey behind the work.
           </p>
         </div>
 

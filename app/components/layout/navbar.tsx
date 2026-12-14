@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -22,17 +23,12 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [headerHidden, setHeaderHidden] = useState(false);
+
   const lastScrollY = useRef(0);
 
+  // Track the active homepage section.
   useEffect(() => {
-    setMenuOpen(false);
-    setHeaderHidden(false);
-    lastScrollY.current = window.scrollY;
-
-    if (pathname !== "/") {
-      setActiveSection("");
-      return;
-    }
+    if (pathname !== "/") return;
 
     const observedSections = navigation
       .map((item) => document.getElementById(item.id))
@@ -64,6 +60,7 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Hide or reveal the header based on scroll direction.
   useEffect(() => {
     const handleScroll = () => {
       if (menuOpen) {
@@ -86,18 +83,29 @@ export function Navbar() {
       lastScrollY.current = currentY;
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    lastScrollY.current = window.scrollY;
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [menuOpen]);
 
+  // Lock background scrolling while mobile navigation is open.
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+
     if (menuOpen) {
       document.body.style.overflow = "hidden";
     }
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
     };
 
     window.addEventListener("keydown", handleEscape);
@@ -108,7 +116,10 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setHeaderHidden(false);
+  };
 
   return (
     <>
@@ -147,6 +158,7 @@ export function Navbar() {
                     ? "location"
                     : undefined
                 }
+                onClick={closeMenu}
               >
                 {item.label}
               </Link>
